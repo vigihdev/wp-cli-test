@@ -1,0 +1,58 @@
+{
+    "name": "vigihdev/wp-cli-test",
+    "description": "A structured WP-CLI package for WordPress development with DTOs, Commands, and modern PHP patterns",
+    "homepage": "https://github.com/vigihdev/wp-cli-test",
+    "keywords": [
+        "wordpress",
+        "wp-cli",
+        "cli",
+        "dto",
+        "models",
+        "commands",
+        "development",
+        "toolkit",
+        "scaffolding",
+        "generator",
+        "php8",
+        "oop",
+        "solid",
+        "design-patterns"
+    ],
+    "type": "wp-cli-package",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Vigih Dev",
+            "email": "your-email@example.com",
+            "homepage": "https://github.com/vigihdev",
+            "role": "Developer"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://satis.id"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "vigihdev/wp-cli-models": "dev-main"
+    },
+    "autoload": {
+        "psr-4": {
+            "Vigihdev\\WpCliTest\\": "src/"
+        },
+        "files": [
+            "test-command.php"
+        ]
+    },
+    "config": {
+        "process-timeout": 0
+    },
+    "scripts": {
+        "build": "console git:push && console satis:build && cd $HOME/.wp-cli/packages && console composer:update vigihdev/wp-cli-test && cd $HOME/WordpressCli/wp-cli-test",
+        "dev": "php -S localhost:3172 dev.php"
+    }
+}
